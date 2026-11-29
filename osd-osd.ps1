@@ -185,6 +185,16 @@ function New-PenS {
 
 # Pixel-sized fonts, cached
 $script:FontCache = @{}
+$script:HasSegoeFluentIcons = $false
+$fontCollection = New-Object System.Drawing.Text.InstalledFontCollection
+foreach ($fontFamily in $fontCollection.Families) {
+    if ($fontFamily.Name -eq 'Segoe Fluent Icons') {
+        $script:HasSegoeFluentIcons = $true
+        break
+    }
+}
+$fontCollection.Dispose()
+
 function Get-Fnt {
     param([string]$Name, $Px, [bool]$Bold = $false)
     $pxr = [Math]::Round([double]$Px * 2) / 2
@@ -367,33 +377,38 @@ function Build-Background {
 # ==============================================================================
 # ICONS (vector, no icon font needed in WinPE)
 # ==============================================================================
-function Write-LaptopIcon {
+function Write-MonitorIcon {
     param($g, $X, $Y, $s)
     $p = $script:Pens.icon
-    Write-RoundedRectangle $g $p ($X + 7 * $s) ($Y + 2 * $s) (48 * $s) (30 * $s) (4 * $s)
-    Write-Line $g $p ($X + 0 * $s) ($Y + 40 * $s) ($X + 62 * $s) ($Y + 40 * $s)
+    Write-RoundedRectangle $g $p ($X + 4 * $s) ($Y + 2 * $s) (42 * $s) (29 * $s) (4 * $s)
+    Write-Line $g $p ($X + 25 * $s) ($Y + 31 * $s) ($X + 25 * $s) ($Y + 38 * $s)
+    Write-Line $g $p ($X + 15 * $s) ($Y + 39 * $s) ($X + 35 * $s) ($Y + 39 * $s)
 }
 
 function Write-NetworkIcon {
     param($g, $X, $Y, $s)
     $p = $script:Pens.icon
-    Write-RoundedRectangle $g $p ($X + 23 * $s) ($Y + 0 * $s) (16 * $s) (16 * $s) (3 * $s)
-    Write-RoundedRectangle $g $p ($X + 0 * $s) ($Y + 34 * $s) (16 * $s) (16 * $s) (3 * $s)
-    Write-RoundedRectangle $g $p ($X + 46 * $s) ($Y + 34 * $s) (16 * $s) (16 * $s) (3 * $s)
-    Write-Line $g $p ($X + 31 * $s) ($Y + 16 * $s) ($X + 31 * $s) ($Y + 25 * $s)
-    Write-Line $g $p ($X + 8 * $s) ($Y + 25 * $s) ($X + 54 * $s) ($Y + 25 * $s)
-    Write-Line $g $p ($X + 8 * $s) ($Y + 25 * $s) ($X + 8 * $s) ($Y + 34 * $s)
-    Write-Line $g $p ($X + 54 * $s) ($Y + 25 * $s) ($X + 54 * $s) ($Y + 34 * $s)
+    if ($script:HasSegoeFluentIcons) {
+        Write-Text $g ([string][char]0xE968) (Get-Fnt 'Segoe Fluent Icons' (40 * $s) $false) $BrAccent ($X + 4 * $s) ($Y + 22 * $s) (44 * $s) 'L'
+    } else {
+        Write-RoundedRectangle $g $p ($X + 20 * $s) ($Y + 2 * $s) (12 * $s) (12 * $s) (3 * $s)
+        Write-RoundedRectangle $g $p ($X + 4 * $s) ($Y + 29 * $s) (12 * $s) (12 * $s) (3 * $s)
+        Write-RoundedRectangle $g $p ($X + 36 * $s) ($Y + 29 * $s) (12 * $s) (12 * $s) (3 * $s)
+        Write-Line $g $p ($X + 26 * $s) ($Y + 14 * $s) ($X + 26 * $s) ($Y + 23 * $s)
+        Write-Line $g $p ($X + 10 * $s) ($Y + 23 * $s) ($X + 42 * $s) ($Y + 23 * $s)
+        Write-Line $g $p ($X + 10 * $s) ($Y + 23 * $s) ($X + 10 * $s) ($Y + 29 * $s)
+        Write-Line $g $p ($X + 42 * $s) ($Y + 23 * $s) ($X + 42 * $s) ($Y + 29 * $s)
+    }
 }
 
 function Write-ClockIcon {
     param($g, $X, $Y, $s)
     $p  = $script:Pens.icon
-    $cx = $X + 31 * $s
-    $cy = $Y + 25 * $s
-    Write-Circle $g $p $cx $cy (24 * $s)
-    Write-Line $g $p $cx $cy $cx ($cy - 13 * $s)
-    Write-Line $g $p $cx $cy ($cx + 10 * $s) ($cy + 6 * $s)
+    $cx = $X + 25 * $s
+    $cy = $Y + 23 * $s
+    Write-Circle $g $p $cx $cy (21 * $s)
+    Write-Line $g $p $cx $cy $cx ($cy - 11 * $s)
+    Write-Line $g $p $cx $cy ($cx + 8 * $s) ($cy + 6 * $s)
 }
 
 function Write-HeadsetIcon {
@@ -429,10 +444,8 @@ function Write-RestartIcon {
     param($g, $Cx, $Cy, $s)
     $r = 11 * $s
     $p = $script:Pens.icon2
-    $g.DrawArc($p, (New-RectF ($Cx - $r) ($Cy - $r) (2 * $r) (2 * $r)), [single]200, [single]140)
-    $g.DrawArc($p, (New-RectF ($Cx - $r) ($Cy - $r) (2 * $r) (2 * $r)), [single]20, [single]140)
-    Write-ArrowFill $g $Cx $Cy $r 340 $s
-    Write-ArrowFill $g $Cx $Cy $r 160 $s
+    $g.DrawArc($p, (New-RectF ($Cx - $r) ($Cy - $r) (2 * $r) (2 * $r)), [single]0, [single]270)
+    Write-ArrowFill $g $Cx $Cy $r 270 $s
 }
 
 # ==============================================================================
@@ -468,21 +481,12 @@ $script:Pens = @{}
 $script:StatTimer         = '00:00:00'
 $script:StatStep          = ''
 $script:StatState         = 'Starting...'
-$script:StepCaption       = 'Step 1 of 1'
-$script:RemainText        = 'Estimating remaining time...'
 $script:CurrentActionText = ''
 $script:PillText          = $PillRunning
 $script:DomTick           = 0
 
 # Remaining-time estimate: no guess during long steps (default: step 2 = image apply),
 # rate measured only since the last long step, then smoothed
-$NoEstSteps = @(2)
-if ($null -ne $Config.NoEstimateSteps) { $NoEstSteps = @($Config.NoEstimateSteps | ForEach-Object { [int]$_ }) }
-$script:EstAnchorReady = $false
-$script:EstAnchorMin   = 0.0
-$script:EstAnchorPct   = 0
-$script:EstWasLong     = $false
-$script:EstSmooth      = $null
 
 # Optional logo (replaces the built-in brand mark)
 $script:LogoImage = $null
@@ -630,9 +634,9 @@ function Write-Hero {
     $fPct = Get-Fnt $BigFontName (94 * $s) $false
     $num  = [string][int]$script:PctValue
     $nw   = $g.MeasureString($num, $fBig, 3000, $SfMeasure).Width
-    Write-Text $g $num $fBig $BrText $x0 ($y0 + 90.5 * $s) 3000 'L'
-    Write-Text $g '%' $fPct $BrDim ($x0 + $nw + 8 * $s) ($y0 + 126 * $s) 600 'L'
-    Write-SpacedText $g 'APPROXIMATE PROGRESS' (Get-Fnt 'Segoe UI' (17 * $s) $false) $BrDim ($x0 + 44 * $s) ($y0 + 196 * $s) (4.6 * $s)
+    Write-Text $g $num $fBig $BrText ($x0 + 80 * $s) ($y0 + 90.5 * $s) 3000 'L'
+    Write-Text $g '%' $fPct $BrDim ($x0 + 80 * $s + $nw + 8 * $s) ($y0 + 126 * $s) 600 'L'
+    Write-SpacedText $g 'APPROXIMATE PROGRESS' (Get-Fnt 'Segoe UI' (17 * $s) $false) $BrDim ($x0 + 80 * $s) ($y0 + 196 * $s) (4.6 * $s)
 
     # Vertical divider
     Write-Line $g $script:Pens.sepV ($x0 + 403 * $s) ($y0 + 3 * $s) ($x0 + 403 * $s) ($y0 + 237 * $s)
@@ -715,9 +719,6 @@ function Write-ProgressBar {
         Write-Text $g $lbl $fLab $lb $x ($by + $bh + 22 * $s) $segW 'C'
     }
 
-    $fCap = Get-Fnt 'Segoe UI' (18 * $s) $false
-    Write-Text $g $script:StepCaption $fCap $BrDim ($x0 + 3 * $s) ($y0 + 356 * $s) 600 'L'
-    Write-Text $g $script:RemainText $fCap $BrDim $x0 ($y0 + 356 * $s) $cw 'R'
 }
 
 function Write-CardFrame {
@@ -725,13 +726,14 @@ function Write-CardFrame {
     $s = $L.s
     Write-RoundedRectangleFill $g $BrCardFill $X $Y $W $H (16 * $s)
     Write-RoundedRectangle $g $script:Pens.border $X $Y $W $H (16 * $s)
-    $ix = $X + 33 * $s
-    $iy = $Y + 24 * $s
+    $ix = $X + 22 * $s
+    $iy = $Y + 27 * $s
     switch ($Icon) {
-        'laptop'  { Write-LaptopIcon  $g $ix $iy $s }
+        'monitor' { Write-MonitorIcon $g $ix $iy $s }
         'network' { Write-NetworkIcon $g $ix $iy $s }
         'clock'   { Write-ClockIcon   $g $ix $iy $s }
     }
+    Write-Line $g $script:Pens.sep ($X + 94 * $s) ($Y + 20 * $s) ($X + 94 * $s) ($Y + 80 * $s)
     Write-Text $g $Title (Get-Fnt 'Segoe UI' (21 * $s) $true) $BrText ($X + 120 * $s) ($Y + 39 * $s) (300 * $s) 'L'
     Write-Text $g $Sub (Get-Fnt 'Segoe UI' (17 * $s) $false) $BrDim ($X + 120 * $s) ($Y + 66 * $s) ($W - 130 * $s) 'L'
     Write-Line $g $script:Pens.sep ($X + 22 * $s) ($Y + 97 * $s) ($X + $W - 22 * $s) ($Y + 97 * $s)
@@ -767,7 +769,7 @@ function Write-Cards {
     $x3   = $x2 + $cw3 + $gap
 
     # DEVICE
-    Write-CardFrame $g $L $x1 $y $cw3 $h 'laptop' 'DEVICE' 'Hardware information'
+    Write-CardFrame $g $L $x1 $y $cw3 $h 'monitor' 'DEVICE' 'Hardware information'
     $devRows = @(
         @{ L = 'Computer name'; V = $script:vPC },
         @{ L = 'Model';         V = $script:vModel },
@@ -1025,7 +1027,7 @@ Write-OSDLog ("START v{0} PS={1} Apartment={2} Dir={3} Steps={4} Win32Type={5} I
 # ==============================================================================
 $UpdateUI = {
     try {
-    # 1. Timer, pulse and remaining-time estimate
+    # 1. Timer and pulse
     $Now = if (($script:Finished -or $script:Failed) -and $script:EndTime) { $script:EndTime } else { Get-Date }
     $Elapsed = $Now - $StartTime
     if ($script:CloseAt -and (Get-Date) -ge $script:CloseAt) {
@@ -1035,46 +1037,6 @@ $UpdateUI = {
     }
     $script:StatTimer = "{0:hh\:mm\:ss}" -f $Elapsed
     $script:Pulse = 1 - $script:Pulse
-
-    $RemainText = 'Estimating remaining time...'
-    $InLongStep = ($NoEstSteps -contains [int]$script:CurrentStepMax)
-    if ($script:Failed) {
-        $RemainText = 'Deployment failed - contact the service desk'
-    } elseif ($script:StatusUnavailable) {
-        $RemainText = 'Waiting for task sequence status'
-    } elseif ($script:Finished) {
-        $RemainText = 'Deployment complete'
-    } elseif ($InLongStep) {
-        # Duration depends on image size and network: do not guess
-        $RemainText = 'Estimate available after the image is applied'
-        $script:EstWasLong = $true
-        $script:EstSmooth  = $null
-    } else {
-        if (-not $script:EstAnchorReady -and $script:TSConnected -and $script:PctValue -gt 0) {
-            $script:EstAnchorReady = $true
-            $script:EstAnchorMin   = $Elapsed.TotalMinutes
-            $script:EstAnchorPct   = $script:PctValue
-        }
-        if ($script:EstWasLong) {
-            # Just left a long step: restart the measurement from here
-            $script:EstWasLong   = $false
-            $script:EstAnchorMin = $Elapsed.TotalMinutes
-            $script:EstAnchorPct = $script:PctValue
-            $script:EstSmooth    = $null
-        }
-        if ($script:EstAnchorReady) {
-            $dMin = $Elapsed.TotalMinutes - $script:EstAnchorMin
-            $dPct = $script:PctValue - $script:EstAnchorPct
-            if ($dPct -ge 5 -and $dMin -ge 0.5) {
-                $Raw = $dMin * (100 - $script:PctValue) / $dPct
-                if ($null -eq $script:EstSmooth) { $script:EstSmooth = $Raw }
-                else { $script:EstSmooth = (0.85 * $script:EstSmooth) + (0.15 * $Raw) }
-                $RemMin = [int][Math]::Ceiling($script:EstSmooth)
-                if ($RemMin -lt 1) { $RemainText = 'Less than 1 min remaining' } else { $RemainText = "About $RemMin min remaining" }
-            }
-        }
-    }
-    $script:RemainText = $RemainText
 
     } catch { Write-OSDLog "Section 1 (timer): $_" }
     try {
@@ -1238,13 +1200,6 @@ $UpdateUI = {
     } catch { Write-OSDLog "Section 4 (IP/domain): $_" }
     try {
     # 5. Texts derived from the state, then repaint the surface
-    $nSteps = $SortedIds.Count
-    $idx    = [Array]::IndexOf($SortedIds, [int]$script:CurrentStepMax)
-    $stepNo = $idx + 1
-    if ($script:Finished -or $script:Failed -or $stepNo -gt $nSteps) { $stepNo = $nSteps }
-    if ($stepNo -lt 1) { $stepNo = 1 }
-    $script:StepCaption = "Step $stepNo of $nSteps"
-
     if ($script:Failed) {
         $script:StatState = if ($script:FailureCode) { "Deployment failed ($($script:FailureCode))" } else { 'Deployment failed' }
         $script:PillText = 'DEPLOYMENT FAILED'

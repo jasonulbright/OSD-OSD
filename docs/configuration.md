@@ -25,9 +25,12 @@ Start from `config.example.json`. The example includes `PreviewPercent` and `Pre
 |---|---|---|
 | `HideSCCMProgress` | boolean | Hides the standard ConfigMgr task sequence progress window when set to `true`. |
 | `AutoCloseOnCompletion` | boolean | Closes the display a few seconds after the success path sets `TSBackgroundState` to `Complete`. |
-| `NoEstimateSteps` | integer array | Step IDs where the script suppresses its remaining-time estimate. The default is `[2]`. |
 | `PreviewPercent` | integer | Percentage shown only when no task sequence is detected. |
 | `PreviewStep` | integer | Active step ID shown only when no task sequence is detected. |
+
+The display shows elapsed time but does not show a numbered task sequence step or a remaining-time estimate. The phase labels and progress bar show deployment position without relying on step timing estimates.
+
+The NETWORK card uses the Segoe Fluent Icons `Network` glyph (U+E968) when that font is installed. If it is unavailable, OSD-OSD draws a built-in network-node icon instead. The display does not require an additional font in Windows PE.
 
 The script starts the task sequence display with `PreviewPercent` and `PreviewStep` when no task sequence is detected. It does not replace the hardware and network values with synthetic values.
 

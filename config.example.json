@@ -13,9 +13,6 @@
   "AutoCloseOnCompletion": true,
   "PreviewPercent": 68,
   "PreviewStep": 3,
-  "NoEstimateSteps": [
-    2
-  ],
   "Theme": {
     "Background": "#0B1220",
     "CardBackground": "#172337",
