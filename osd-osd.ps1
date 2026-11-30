@@ -11,7 +11,7 @@
 .AUTHOR
     Jason Ulbright
 .VERSION
-    2611.27.004
+    2611.30.005
 #>
 
 param(
@@ -21,7 +21,7 @@ param(
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
-$AppVersion = "2611.27.004"
+$AppVersion = "2611.30.005"
 
 # --- Win32 API: hide the standard ConfigMgr "Installation Progress" window + DPI awareness ---
 $Win32Code = @"

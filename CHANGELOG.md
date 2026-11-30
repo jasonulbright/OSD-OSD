@@ -1,5 +1,23 @@
 # Change log
 
+## v2611.30.005
+
+### Display
+
+- Remove the step count and the remaining-time estimate.
+- Redraw the device, network, clock and restart icons.
+- Use the Segoe Fluent Icons network glyph when the font is installed.
+- Move the progress percentage and its label to the right.
+
+### Configuration
+
+- Remove the `NoEstimateSteps` setting.
+
+### Documentation
+
+- Credit the TSBackground-SCCM source and include its MIT copyright notice.
+- Add the test plan.
+
 ## v2611.27.004
 
 ### Display
